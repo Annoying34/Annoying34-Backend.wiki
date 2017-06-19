@@ -18,7 +18,7 @@ liefert eine Liste von Company-Objekten zurück. <br>
 ]
 ```
 ### mit Parametern
-man kann auch die Email, Passwort und optional die imap-url übergeben und so die zurückgebene Liste um persönliche Einstellungen erweitern.
+man kann auch die Email, Passwort und optional die IMAP-URL übergeben. Daraufhin wird in der Mailbox nach passenden Firmen gesucht. Matches werden selectiert und unbekannte Firmen werden gecrawlt.
 die Parameter sind:
 * `email`
 * `password`
