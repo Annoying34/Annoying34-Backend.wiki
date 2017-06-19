@@ -18,8 +18,21 @@ liefert eine Liste von Company-Objekten zurück. <br>
 ]
 ```
 ### mit Parametern
-man kann auch die Email, Passwort und optional die IMAP-URL übergeben. Daraufhin wird in der Mailbox nach passenden Firmen gesucht. Matches werden selectiert und unbekannte Firmen werden gecrawlt.
+man kann auch die Email, Passwort und optional die IMAP-URL übergeben(header). Daraufhin wird in der Mailbox nach passenden Firmen gesucht. Matches werden selectiert und unbekannte Firmen werden gecrawlt.
 die Parameter sind:
 * `email`
 * `password`
-* `imapURL`
+* `imapURL`  (optional)
+
+## /companies (post)
+Der Companies-Post Request löst die Email und Tokengenierung und den Mailversand aus. Folgende Parameter sind in Header zu übergeben
+* `name`
+* `email`
+* `password`
+* `smtpUrl` (optional)
+
+Desweiteren muss im HTML-Body die Liste von Companys übergeben werden. Es werden nur Emails gesendet, bei Companies, die selectiert wurden. Im Anschluss wird der User gespeichert und ein Token für den späteren Zugriff generiert.
+
+## /user (get)
+Die User-Api ist noch nicht vollständig implementiert. Momentan kann man jediglich den Token überprüfen. Die kann man mit folgenden Request erledigen:
+`localhost:8080/user?token=<insert token here>`
