@@ -17,3 +17,9 @@ liefert eine Liste von Company-Objekten zurück. <br>
      ...
 ]
 ```
+### mit Parametern
+man kann auch die Email, Passwort und optional die imap-url übergeben und so die zurückgebene Liste um persönliche Einstellungen erweitern.
+die Parameter sind:
+* `email`
+* `password`
+* `imapURL`
