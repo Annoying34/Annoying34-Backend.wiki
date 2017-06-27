@@ -7,3 +7,11 @@ try {
     e.printStackTrace();
 }
 ```
+
+# Crawler Usage
+Crawl-Methode:
+
+Prioritätenliste:
+
+Websitensuche:
+
