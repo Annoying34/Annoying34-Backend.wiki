@@ -1,0 +1,3 @@
+Um das Crawlen der E-Mails zu ermöglichen, muss das Postfach des Nutzers zugänglich sein. Dafür benötigen wir die Adresse des zum E-Mailkonto gehörenden IMAP-Servers. Den Nutzer nach diesem zu fragen wäre eine für ebenjenen aufwändige und daher abschreckende Variante, diese Daten zu erhalten. Wir haben uns daher dafür entschieden den Mechanismus des Thunderbird-Mailclients zu übernehmen, der zu Mailservern mit großer Nutzerbasis entsprechende Serveradressen in einer ISP-Datenbank (siehe https://support.mozilla.org/en-US/kb/isp-database) führt, die man dann im XML-Format auf https://autoconfig.thunderbird.net/v1.1/ abrufen kann.
+
+Beim Abrufen der Serverkonfigurationen via Java trat dann das Problem auf, dass obengenannte Seite 
