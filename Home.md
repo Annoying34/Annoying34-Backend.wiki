@@ -3,3 +3,4 @@
 2. [Crawler Usage](https://github.com/Annoying34/Annoying34-Backend/wiki/Crawler-Usage)
 3. [API Endpunkte](https://github.com/Annoying34/Annoying34-Backend/wiki/API-Endpunkte)
 4. [IMAP und SMTP](https://github.com/Annoying34/Annoying34-Backend/wiki/IMAP-und-SMTP)
+5. [Limitations](https://github.com/Annoying34/Annoying34-Backend/wiki/Limitations)
