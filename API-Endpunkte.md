@@ -31,6 +31,12 @@ Der Companies-Post Request löst die Email und Tokengenierung und den Mailversan
 * `password`
 * `smtpUrl` (optional)
 
+
+## /companies (put)
+Es gibt die Möglichkeit, dass der Nutzer über die Schnittstelle selbst Companies anlegen kann. Folgende Parameter sind notwendig:
+* `name`
+* `email`
+
 Desweiteren muss im HTML-Body die Liste von Companys übergeben werden. Es werden nur Emails gesendet, bei Companies, die selectiert wurden. Im Anschluss wird der User gespeichert und ein Token für den späteren Zugriff generiert.
 
 ## /user (get)
