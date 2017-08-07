@@ -38,13 +38,47 @@ Connection connection = Jsoup.connect(url).userAgent(USER_AGENT).ignoreHttpError
             this.htmlDocument = htmlDocument;
             if (connection.response().statusCode() >= 200 && connection.response().statusCode() < 400) {
                 Elements linksOnPage = htmlDocument.select("a[href]");
-                for (Element link : linksOnPage) {
-                    links.add(removeAnchorFromLink(link.absUrl("href")));
+                for (Element link : linksOnPage) {  // sammle die Links
+                    links.add(removeAnchorFromLink(link.absUrl("href"))); // entferne dabei Referenzanker
                 }
                 emails.addAll(searchMailAddressesInPageText(htmlDocument.body().text()));
                 return true;
             }
             return false;
+
+```
+
+Die Referenzanker entfernen wir mithilfe der Java-internen split Methode
+
+``` 
+  private String removeAnchorFromLink(String foundUrl) {
+        if (foundUrl.contains("#")) {
+            return foundUrl.split("#")[0];
+        } else {
+            return foundUrl;
+        }
+    }
+```
+
+Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithilfe des regulären Ausdruckes auf E-Mail-Adressen ab
+
+Der reguläre Ausdruck:
+```
+ private static final Pattern VALID_EMAIL_ADDRESS_REGEX =
+            Pattern.compile("[A-Z0-9._%+-]+(@|\\(at\\)|\\[at\\])[A-Z0-9.-]+\\.[A-Z]{2,6}", Pattern.CASE_INSENSITIVE);
+```
+
+``` 
+
+    public List<String> searchMailAddressesInPageText(String pageText) {
+        List<String> list = new ArrayList<>();
+        Matcher matcher = VALID_EMAIL_ADDRESS_REGEX.matcher(pageText);
+        while (matcher.find()) {
+            String mail = matcher.group();
+            list.add(mail.replace("(at)", "@").replace("[at]", "@"));
+        }
+        return list;
+    }
 
 ```
 
