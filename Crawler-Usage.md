@@ -62,7 +62,7 @@ Die Referenzanker entfernen wir mithilfe der Java-internen split Methode
 
 Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithilfe des regulären Ausdruckes auf E-Mail-Adressen ab
 
-Der reguläre Ausdruck:
+Der reguläre Ausdruck als Variable:
 ```
  private static final Pattern VALID_EMAIL_ADDRESS_REGEX =
     Pattern.compile("[A-Z0-9._%+-]+(@|\\(at\\)|\\[at\\])[A-Z0-9.-]+\\.[A-Z]{2,6}", Pattern.CASE_INSENSITIVE);
@@ -80,6 +80,26 @@ Der reguläre Ausdruck:
         return list;
     }
 
+```
+
+Wenn wir die Klasse `SpiderLeg` verlassen haben (denn wir sind nun fertig mit dem Sammeln der Links), speichern wir alle zu besuchenden Links in die `pagesToVisit` Liste 
+
+```
+pagesToVisit.addAll(leg.getLinks());
+```
+
+Dann nehmen wir aus den durch den regulären Ausdruck gefundene Mail-Adressen aus dem SpiderLeg und speichern sie in eine Liste namens mails.
+
+```
+  List<String> mails = new ArrayList<>(leg.getEmails()); // nehme die Mails aus SpiderLeg und füge sie in neu erstellte Liste hinzu
+                emails.addAll(mails);
+                Optional<String> prio = mails.stream()
+                        .filter(Spider::isPrio)
+                        .filter(mail -> Spider.emailHasSameDomain(url, mail))
+                        .findAny();
+                if (prio.isPresent()) {
+                    highPrioEmail = prio.get();
+                }
 ```
 
 
