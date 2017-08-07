@@ -65,7 +65,7 @@ Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithil
 Der reguläre Ausdruck:
 ```
  private static final Pattern VALID_EMAIL_ADDRESS_REGEX =
-            Pattern.compile("[A-Z0-9._%+-]+(@|\\(at\\)|\\[at\\])[A-Z0-9.-]+\\.[A-Z]{2,6}", Pattern.CASE_INSENSITIVE);
+    Pattern.compile("[A-Z0-9._%+-]+(@|\\(at\\)|\\[at\\])[A-Z0-9.-]+\\.[A-Z]{2,6}", Pattern.CASE_INSENSITIVE);
 ```
 
 ``` 
