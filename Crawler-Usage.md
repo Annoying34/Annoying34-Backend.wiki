@@ -11,7 +11,8 @@ Am Anfang wird die als Parameter übergeben URL in die pagesToVisit Liste  hinzu
 
 In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben, wie die Liste der bereits besuchten Seiten kleiner ist als die MAX_PAGES_TO_SEARCH und solange wie highPrioEmail == null ist. 
 
-`  while (pagesVisited.size() < MAX_PAGES_TO_SEARCH && highPrioEmail == null) {
+```
+  while (pagesVisited.size() < MAX_PAGES_TO_SEARCH && highPrioEmail == null) {
                 String currentUrl;
                 SpiderLeg leg = new SpiderLeg();
                 if (pagesToVisit.isEmpty()) {
@@ -22,7 +23,8 @@ In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben,
                 }
                 if (currentUrl == null) {
                     break;
-                }`
+                }
+```
 
 
 
