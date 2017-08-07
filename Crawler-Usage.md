@@ -15,9 +15,11 @@ In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben,
   while (pagesVisited.size() < MAX_PAGES_TO_SEARCH && highPrioEmail == null) {
                 String currentUrl;
                 SpiderLeg leg = new SpiderLeg();
-                if (pagesToVisit.isEmpty()) {
+                if (pagesToVisit.isEmpty()) 
+                {
                     break;
-                } else {
+                } 
+                else {
                     currentUrl = getNextUrl();
                     pagesVisited.add(currentUrl);
                 }
