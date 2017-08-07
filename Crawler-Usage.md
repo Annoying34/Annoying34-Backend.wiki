@@ -14,7 +14,7 @@ In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben,
 ```
   while (pagesVisited.size() < MAX_PAGES_TO_SEARCH && highPrioEmail == null) {
                 String currentUrl;
-                SpiderLeg leg = new SpiderLeg();
+                SpiderLeg leg = new SpiderLeg(); //  Instanz von SpiderLeg anlegen
                 if (pagesToVisit.isEmpty()) 
                 {
                     break;
@@ -26,6 +26,26 @@ In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben,
                 if (currentUrl == null) {
                     break;
                 }
+```
+Da wir innerhalb der while-Schleife auch eine Instanz von SpiderLeg (unsere zweite Klasse neben Spider) angelegt haben, ist diese Klasse für das Durchforsten der Seiten verantwortlich. Wir übergeben der `crawl`Methode innerhalb der SpiderLeg Klasse als Parameter die URL.
+`  leg.crawl(currentUrl); `
+
+Dann wird mittels JSOUP eine HTTP Verbindung aufgebaut. Mit einem einfachen HTTP Select werden alle Links auf der Seite gesammelt und in eine Liste gespeichert. Beim Speichern entfernen wir die Anker der Websiten. Das heißt, wir verhindern, dass wir durch die Referenzanker auf andere Seiten kommen. Nachdem wir die Websiten gespeichert, die Anker entfernt haben, suchen wir die Seiten mithilfe des regulären Ausdruckes (der später erläutert wird), auf E-Mail-Adressen ab. 
+
+```
+Connection connection = Jsoup.connect(url).userAgent(USER_AGENT).ignoreHttpErrors(true);
+            Document htmlDocument = connection.get();
+            this.htmlDocument = htmlDocument;
+            if (connection.response().statusCode() >= 200 && connection.response().statusCode() < 400) {
+                Elements linksOnPage = htmlDocument.select("a[href]");
+                for (Element link : linksOnPage) {
+                    links.add(removeAnchorFromLink(link.absUrl("href")));
+                }
+                emails.addAll(searchMailAddressesInPageText(htmlDocument.body().text()));
+                return true;
+            }
+            return false;
+
 ```
 
 
