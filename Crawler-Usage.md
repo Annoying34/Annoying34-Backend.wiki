@@ -74,13 +74,13 @@ Der reguläre Ausdruck als Variable:
 
 ``` 
 
-## Erklärung des regulären Ausdrucks. 
-Unseren regulären Ausdruck teilen wir in Teilausdrücke:
-#### 1. Teilausdruck:  ` [A-Z0-9._%+-] `
-Erklärung des ersten Teilausdrucks:
+## Erklärung des regulären Ausdrucks
+Teilen den regulären Ausdruck in 4 Teilausdrücke:
+1. [A-Z0-9._%+-]
+2. (@|\\(at\\)|\\[at\\])
+3. [A-Z0-9.-]
+4. \\.[A-Z]{2,6}
 
-
-####
 
 
 
