@@ -79,7 +79,12 @@ Teilen den regulären Ausdruck in 4 Teilausdrücke:
 1. [A-Z0-9._%+-]
 2. (@|\\(at\\)|\\[at\\])
 3. [A-Z0-9.-]
-4. \\.[A-Z]{2,6}
+4.  \\.[A-Z]{2,6}
+
+* zu 1: Der Teilausdruck sagt uns, dass die E-Mail Adresse mit einem Buchstaben oder mit einer Zahl beginnen muss. Das Plus-Zeichen prüft auf mehrere Vorkommen der Buchstaben/Zahlen. Beispiel: info..... ( 4 Buchstaben )
+* zu 2: Dieser Teilausdruck sagt uns, dass die E-Mail Adresse ein (at), [at] oder @ beinhalten muss, andernfalls schlägt der reguläre Ausdruck fehl. 
+* Der dritte Teilausdruck sagt uns, dass nach dem (at), [at] oder @ wieder Buchstaben oder Zahlen vorkommen müssen. 
+* Der vierte und letzte Teilausdruck besteht aus zwei Teilen und begint mit einem /.  ,dies bedeutet, dass vor der Top-Level-Domain ein Punkt sein muss (Beispiel info@bvg.) der zweite Teil [A_Z]{2,6} prüft die Domain und erlaubt, dass eine Domain mindestens 2, höchstens 6 lang sein darf. Dieser Ausdruck beinhaltet auch den Fall von Second-Top-Level Domains (Beispiel info@ebay.com.uk). Natürlich muss die Domain **Buchstaben** enthalten. Zahlen sind nicht erlaubt.
 
 
 
@@ -162,19 +167,7 @@ Mit der `getDomainName()` Methode finden wir die Domain der URL raus.
 
 
 
-In dieser Methode überprüfen mittels eines regulären Ausdrucks, ob wir eine gültige E-Mail gefunden haben.
-Der reguläre Ausdruck hierfür ist 
-``` "([_A-Za-z0-9-]+)(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})" ```
 
-Der erste Ausdruck ``` [_A-Za-z0-9-] ``` sagt uns, dass die E-Mail Adresse mit einem Buchstaben oder mit einer Zahl beginnen muss! (Beispiel: info....)
 
-Der zweite Teil ```(\\.[_A-Za-z0-9-]+)``` sagt uns, dass optional noch nach den ersten Buchstaben bzw. Zahlen noch etwas folgen kann. (Beispiel infosupport...)
 
-Der dritte Ausdruck ``` *@[A-Za-z0-9-] ``` ist der wichtige und sagt, dass die Email-Adresse mit @ enden muss UND dass die Domain mit A-Za-z0-9 anfangen muss. 
-
-Der vierte Ausdruck ``` (\\.[A-Za-z0-9-]+) ``` besagt, dass die First Top Level Domain mit einem Punkt anfängt und danach Buchstaben (a-z) oder Zahlen (0-9) folgen müssen.
-
-Der letzte Ausdruck ``` (\\.[A-Za-z]{2,}) ``` ist optional und checkt, ob eine Second Level Top Domain existiert(also com.tr oder com.au beispielsweise), diese muss mit einem Punkt anfangen und muss mindestens eine Länge von 2 haben (größer gleich 2).
-
-Der Stern ``` * ``` überprüft, ob ein Ausdruck keinmal oder beliebig oft vorkommt. 
 
