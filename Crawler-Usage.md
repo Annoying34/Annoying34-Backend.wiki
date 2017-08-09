@@ -72,7 +72,7 @@ Der reguläre Ausdruck als Variable:
     Pattern.compile("[A-Z0-9._%+-]+(@|\\(at\\)|\\[at\\])[A-Z0-9.-]+\\.[A-Z]{2,6}", Pattern.CASE_INSENSITIVE);
 ```
 
-``` 
+
 
 ## Erklärung des regulären Ausdrucks
 Teilen den regulären Ausdruck in 4 Teilausdrücke:
@@ -84,7 +84,7 @@ Teilen den regulären Ausdruck in 4 Teilausdrücke:
 
 
 
-
+```
     public List<String> searchMailAddressesInPageText(String pageText) {
         List<String> list = new ArrayList<>();
         Matcher matcher = VALID_EMAIL_ADDRESS_REGEX.matcher(pageText);
