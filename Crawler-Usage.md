@@ -4,10 +4,13 @@ Wir benutzen zwei Listen. Die eine Liste speichert die noch zu besuchenden Seite
 
 ### Vorbereitungen für das Crawlen:
 Mit dem int Wert MAX_PAGES_TO_SEARCH legen wir fest, wie viele Seiten besucht werden dürfen. 
+
 `private static final int MAX_PAGES_TO_SEARCH = 50; `
 
-Am Anfang wird die als Parameter übergeben URL in die pagesToVisit Liste  hinzugefügt.
+Am Anfang wird die als Parameter übergebene URL in die pagesToVisit Liste  hinzugefügt.
+
 `pagesToVisit.add(url);`
+
 
 In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben, wie die Liste der bereits besuchten Seiten kleiner ist als die MAX_PAGES_TO_SEARCH und solange wie highPrioEmail == null ist. 
 
@@ -27,10 +30,11 @@ In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben,
                     break;
                 }
 ```
+
 Da wir innerhalb der while-Schleife auch eine Instanz von SpiderLeg (unsere zweite Klasse neben Spider) angelegt haben, ist diese Klasse für das Durchforsten der Seiten verantwortlich. Wir übergeben der `crawl`Methode innerhalb der SpiderLeg Klasse als Parameter die URL.
 `  leg.crawl(currentUrl); `
 
-Dann wird mittels JSOUP eine HTTP Verbindung aufgebaut. Mit einem einfachen HTTP Select werden alle Links auf der Seite gesammelt und in eine Liste gespeichert. Beim Speichern entfernen wir die Anker der Websiten. Das heißt, wir verhindern, dass wir durch die Referenzanker auf andere Seiten kommen. Nachdem wir die Websiten gespeichert, die Anker entfernt haben, suchen wir die Seiten mithilfe des regulären Ausdruckes (der später erläutert wird), auf E-Mail-Adressen ab. 
+Dann wird mittels JSOUP eine HTTP Verbindung aufgebaut. Mit einem einfachen HTTP Select werden alle Links auf der Seite gesammelt und in eine Liste gespeichert. Beim Speichern entfernen wir die Anker der Websiten. Das heißt, wir verhindern, dass wir  auf andere Seiten gelangen. Nachdem wir die Websites gespeichert, die Anker entfernt haben, suchen wir die Seiten mithilfe des regulären Ausdruckes (der später erläutert wird), nach E-Mail-Adressen ab. 
 
 ```
 Connection connection = Jsoup.connect(url).userAgent(USER_AGENT).ignoreHttpErrors(true);
@@ -60,7 +64,7 @@ Die Referenzanker entfernen wir mithilfe der Java-internen split Methode
     }
 ```
 
-Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithilfe des regulären Ausdruckes auf E-Mail-Adressen ab
+Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithilfe des regulären Ausdruckes nach E-Mail-Adressen ab
 
 Der reguläre Ausdruck als Variable:
 ```
@@ -69,6 +73,17 @@ Der reguläre Ausdruck als Variable:
 ```
 
 ``` 
+
+## Erklärung des regulären Ausdrucks. 
+Unseren regulären Ausdruck teilen wir in Teilausdrücke:
+#### 1. Teilausdruck:  ` [A-Z0-9._%+-] `
+Erklärung des ersten Teilausdrucks:
+
+
+####
+
+
+
 
     public List<String> searchMailAddressesInPageText(String pageText) {
         List<String> list = new ArrayList<>();
