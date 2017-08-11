@@ -189,10 +189,23 @@ private static final String[] prioList = {"presse", "service", "info", "kontakt"
 ```
 
 
+Zu guter Letzt das FavIcon:
 
+```
+ public String relativeFavIcon() {
+        try {
+            Element element = htmlDocument.head()
+                .select("link[href~=.*\\.(ico|png|svg)").first();
+            return element.attr("abs:href");
 
-
-
+        } catch (Exception e) {
+            return null;
+        }
+    }
+```
+Wir durchsuchen den Header der Seite nach .ico, .png oder .svg Datei-Endungen ab und nehmen das erste, das wir finden.
+` htmlDocument.select.head.first()` liefert uns nur die relative URL des FavIcons, deshalb returnen wir mit
+` "abs:href" ``die absolute URL, sodass  diese direkt das FavIcon anzeigt. 
 
 
 
