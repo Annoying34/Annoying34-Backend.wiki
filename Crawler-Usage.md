@@ -117,11 +117,13 @@ Teilen den regulären Ausdruck in 4 Teilausdrücke:
 * zu 4: Der vierte und letzte Teilausdruck besteht aus zwei Teilen und begint mit einem /.  ,dies bedeutet, dass vor der Top-Level-Domain ein Punkt sein muss (Beispiel info@bvg.) der zweite Teil [A_Z]{2,6} prüft die Domain und erlaubt, dass eine Domain mindestens 2, höchstens 6 lang sein darf. Dieser Ausdruck beinhaltet auch den Fall von Second-Top-Level Domains (Beispiel info@ebay.com.uk). Natürlich muss die Domain **Buchstaben** enthalten. Zahlen sind nicht erlaubt.
 ***
 
-
+ 
 
 Wenn wir die Klasse `SpiderLeg` verlassen haben (denn wir sind nun fertig mit dem Sammeln der Links), speichern wir alle zu besuchenden Links in die `pagesToVisit` Liste innerhalb der `Spider` Klasse.
 
-```pagesToVisit.addAll(leg.getLinks());
+```
+pagesToVisit.addAll(leg.getLinks());
+
 ```
 
 Dann nehmen wir die durch den regulären Ausdruck gefundene Mail-Adressen aus dem `SpiderLeg` und speichern sie in eine Liste namens `mails`.
@@ -179,6 +181,7 @@ private static boolean isPrio(String context) {
         return false;
     }
 ```
+So sieht unsere Prioritäten-Liste aus:
 
 ```
 private static final String[] prioList = {"presse", "service", "info", "kontakt", "feedback", "mail", "hilfe", "impressum", "datenschutz"};
