@@ -83,32 +83,22 @@ Teilen den regulären Ausdruck in 4 Teilausdrücke:
 
 * zu 1: Der Teilausdruck sagt uns, dass die E-Mail Adresse mit einem Buchstaben oder mit einer Zahl beginnen muss. Das Plus-Zeichen prüft auf mehrere Vorkommen der Buchstaben/Zahlen. Beispiel: info..... ( 4 Buchstaben )
 * zu 2: Dieser Teilausdruck sagt uns, dass die E-Mail Adresse ein (at), [at] oder @ beinhalten muss, andernfalls schlägt der reguläre Ausdruck fehl. 
-* Der dritte Teilausdruck sagt uns, dass nach dem (at), [at] oder @ wieder Buchstaben oder Zahlen vorkommen müssen. 
-* Der vierte und letzte Teilausdruck besteht aus zwei Teilen und begint mit einem /.  ,dies bedeutet, dass vor der Top-Level-Domain ein Punkt sein muss (Beispiel info@bvg.) der zweite Teil [A_Z]{2,6} prüft die Domain und erlaubt, dass eine Domain mindestens 2, höchstens 6 lang sein darf. Dieser Ausdruck beinhaltet auch den Fall von Second-Top-Level Domains (Beispiel info@ebay.com.uk). Natürlich muss die Domain **Buchstaben** enthalten. Zahlen sind nicht erlaubt.
+* zu 3: Der dritte Teilausdruck sagt uns, dass nach dem (at), [at] oder @ wieder Buchstaben oder Zahlen vorkommen müssen. 
+* zu 4: Der vierte und letzte Teilausdruck besteht aus zwei Teilen und begint mit einem /.  ,dies bedeutet, dass vor der Top-Level-Domain ein Punkt sein muss (Beispiel info@bvg.) der zweite Teil [A_Z]{2,6} prüft die Domain und erlaubt, dass eine Domain mindestens 2, höchstens 6 lang sein darf. Dieser Ausdruck beinhaltet auch den Fall von Second-Top-Level Domains (Beispiel info@ebay.com.uk). Natürlich muss die Domain **Buchstaben** enthalten. Zahlen sind nicht erlaubt.
 
 
 
 
-```
-    public List<String> searchMailAddressesInPageText(String pageText) {
-        List<String> list = new ArrayList<>();
-        Matcher matcher = VALID_EMAIL_ADDRESS_REGEX.matcher(pageText);
-        while (matcher.find()) {
-            String mail = matcher.group();
-            list.add(mail.replace("(at)", "@").replace("[at]", "@"));
-        }
-        return list;
-    }
 
-```
 
-Wenn wir die Klasse `SpiderLeg` verlassen haben (denn wir sind nun fertig mit dem Sammeln der Links), speichern wir alle zu besuchenden Links in die `pagesToVisit` Liste 
+Wenn wir die Klasse `SpiderLeg` verlassen haben (denn wir sind nun fertig mit dem Sammeln der Links), speichern wir alle zu besuchenden Links in die `pagesToVisit` Liste innerhalb der `Spider` Klasse.
 
 ```
 pagesToVisit.addAll(leg.getLinks());
+
 ```
 
-Dann nehmen wir aus den durch den regulären Ausdruck gefundene Mail-Adressen aus dem SpiderLeg und speichern sie in eine Liste namens mails.
+Dann nehmen wir die durch den regulären Ausdruck gefundene Mail-Adressen aus dem `SpiderLeg` und speichern sie in eine Liste namens `mails`.
 
 ```
   List<String> mails = new ArrayList<>(leg.getEmails()); // nehme die Mails aus SpiderLeg und füge sie in neu erstellte Liste hinzu
@@ -122,12 +112,32 @@ Dann nehmen wir aus den durch den regulären Ausdruck gefundene Mail-Adressen au
                 }
 ```
 
+Wie man sieht, benutzen wir hier Streams und Filter, die es seit Java 8 gibt. Filter sind eine gute Möglichkeit, um passendere Ergebnisse/Resultate zu bekommen. Wir erstellen aus der `mails` Liste einen Stream und wenden auf diesen Filter an. Der Filter besteht darin, dass wir prüfen, ob die gefundenen E-Mail-Adressen dieselbe Domain aufweisen wie die URL, die uns übergeben wurde. Wenn das der Fall ist, weisen wir der Variable `highPrioEmail` diese E-Mail-Adresse zu. 
 
 
+Die `emailHasSameDomain` Methode sieht so aus:
 
 
+```  private static boolean emailHasSameDomain(String url, String context) {
+        String domainUrl = getDomainName(url);
+        return !StringUtils.isEmpty(domainUrl) && !StringUtils.isEmpty(context) && context.contains(domainUrl);
 
+    }
+```
 
+Mit der `getDomainName()` Methode finden wir die Domain der URL raus, indem wir den Teil nach "www." ausgeben.
+
+```
+    private static String getDomainName(String url) {
+        try {
+            URI uri = new URI(url);
+            String domain = uri.getHost();
+            return domain.startsWith("www.") ? domain.substring(4) : domain;
+        } catch (URISyntaxException | NullPointerException e) {
+            return "";
+        }
+    }
+```
 
 
 
@@ -144,30 +154,24 @@ Prüfen mit der `isPrio` Methode, ob die E-Mail-Adresse Wörter aus unserer `pri
     }`
 
 
-Wir prüfen außerdem, ob die gefundene E-Mail-Adresse derselben Domain wie die der URL entspricht.
 
-`  private static boolean emailHasSameDomain(String url, String context) {
-        String domainUrl = getDomainName(url);
-        return !StringUtils.isEmpty(domainUrl) && !StringUtils.isEmpty(context) && context.contains(domainUrl);
 
-    }`
 
-Mit der `getDomainName()` Methode finden wir die Domain der URL raus.
 
-`
-    private static String getDomainName(String url) {
-        try {
-            URI uri = new URI(url);
-            String domain = uri.getHost();
-            return domain.startsWith("www.") ? domain.substring(4) : domain;
-        } catch (URISyntaxException | NullPointerException e) {
-            return "";
+
+
+
+
+```
+    public List<String> searchMailAddressesInPageText(String pageText) {
+        List<String> list = new ArrayList<>();
+        Matcher matcher = VALID_EMAIL_ADDRESS_REGEX.matcher(pageText);
+        while (matcher.find()) {
+            String mail = matcher.group();
+            list.add(mail.replace("(at)", "@").replace("[at]", "@"));
         }
-    }`
+        return list;
+    }
 
-
-
-
-
-
+```
 
