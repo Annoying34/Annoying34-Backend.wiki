@@ -1,15 +1,25 @@
-## Crawler Funktion
-### Gegebene URL durchsuchen und passende E-Mail-Adressen speichern
-Wir benutzen zwei Listen. Die eine Liste speichert die noch zu besuchenden Seiten(pagesToVisit) und die andere Liste speichert die Seiten, die bereits besucht wurden(pagesVisited).
+# Crawler 
+
+Funktionen: 
+1. Nach Eingabe der URL wird die ganze Seite durchsucht
+2. Sammeln aller Links auf der Seite
+3. Die Domain wird nicht verlassen
+4. E-Mail-Adressen werden mithilfe von regulärem Ausdruck gesucht
+5. E-Mail-Adressen und Links werden über eine Liste priorisiert
+6. FavIcon 
+
 
 ### Vorbereitungen für das Crawlen:
+
+Wir benutzen zwei Listen. Die eine Liste speichert die noch zu besuchenden Seiten(pagesToVisit) und die andere Liste speichert die Seiten, die bereits besucht wurden(pagesVisited).
+
 Mit dem int Wert MAX_PAGES_TO_SEARCH legen wir fest, wie viele Seiten besucht werden dürfen. 
 
-`private static final int MAX_PAGES_TO_SEARCH = 50; `
+` private static final int MAX_PAGES_TO_SEARCH = 50; `
 
 Am Anfang wird die als Parameter übergebene URL in die pagesToVisit Liste  hinzugefügt.
 
-`pagesToVisit.add(url);`
+` pagesToVisit.add(url); `
 
 
 In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben, wie die Liste der bereits besuchten Seiten kleiner ist als die MAX_PAGES_TO_SEARCH und solange wie highPrioEmail == null ist. 
@@ -31,8 +41,8 @@ In einem try-catch benutzen wir eine while-Schleife, in der wir solange bleiben,
                 }
 ```
 
-Da wir innerhalb der while-Schleife auch eine Instanz von SpiderLeg (unsere zweite Klasse neben Spider) angelegt haben, ist diese Klasse für das Durchforsten der Seiten verantwortlich. Wir übergeben der `crawl`Methode innerhalb der SpiderLeg Klasse als Parameter die URL.
-`  leg.crawl(currentUrl); `
+Da wir innerhalb der while-Schleife auch eine Instanz von SpiderLeg (unsere zweite Klasse neben Spider) angelegt haben, ist diese Klasse für das Durchforsten der Seiten verantwortlich. Wir übergeben der ` crawl ` Methode innerhalb der SpiderLeg Klasse als Parameter die URL.
+` leg.crawl(currentUrl); `
 
 Dann wird mittels JSOUP eine HTTP Verbindung aufgebaut. Mit einem einfachen HTTP Select werden alle Links auf der Seite gesammelt und in eine Liste gespeichert. Beim Speichern entfernen wir die Anker der Websiten. Das heißt, wir verhindern, dass wir  auf andere Seiten gelangen. Nachdem wir die Websites gespeichert, die Anker entfernt haben, suchen wir die Seiten mithilfe des regulären Ausdruckes (der später erläutert wird), nach E-Mail-Adressen ab. 
 
@@ -52,10 +62,10 @@ Connection connection = Jsoup.connect(url).userAgent(USER_AGENT).ignoreHttpError
 
 ```
 
-Die Referenzanker entfernen wir mithilfe der Java-internen split Methode
+Die Referenzanker entfernen wir mithilfe der Java-internen split Methode:
 
 ``` 
-  private String removeAnchorFromLink(String foundUrl) {
+ private String removeAnchorFromLink(String foundUrl) {
         if (foundUrl.contains("#")) {
             return foundUrl.split("#")[0];
         } else {
@@ -89,7 +99,7 @@ Der reguläre Ausdruck als Variable:
 
 
 
-## Erklärung des regulären Ausdrucks
+### Erklärung des regulären Ausdrucks
 Teilen den regulären Ausdruck in 4 Teilausdrücke:
 1. [A-Z0-9._%+-]
 2. (@|\\(at\\)|\\[at\\])
@@ -100,8 +110,6 @@ Teilen den regulären Ausdruck in 4 Teilausdrücke:
 * zu 2: Dieser Teilausdruck sagt uns, dass die E-Mail Adresse ein (at), [at] oder @ beinhalten muss, andernfalls schlägt der reguläre Ausdruck fehl. 
 * zu 3: Der dritte Teilausdruck sagt uns, dass nach dem (at), [at] oder @ wieder Buchstaben oder Zahlen vorkommen müssen. 
 * zu 4: Der vierte und letzte Teilausdruck besteht aus zwei Teilen und begint mit einem /.  ,dies bedeutet, dass vor der Top-Level-Domain ein Punkt sein muss (Beispiel info@bvg.) der zweite Teil [A_Z]{2,6} prüft die Domain und erlaubt, dass eine Domain mindestens 2, höchstens 6 lang sein darf. Dieser Ausdruck beinhaltet auch den Fall von Second-Top-Level Domains (Beispiel info@ebay.com.uk). Natürlich muss die Domain **Buchstaben** enthalten. Zahlen sind nicht erlaubt.
-
-
 
 
 
