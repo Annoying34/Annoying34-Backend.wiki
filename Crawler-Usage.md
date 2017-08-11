@@ -205,7 +205,7 @@ Zu guter Letzt das FavIcon:
 ```
 Wir durchsuchen den Header der Seite nach .ico, .png oder .svg Datei-Endungen ab und nehmen das erste, das wir finden.
 ` htmlDocument.select.head.first()` liefert uns nur die relative URL des FavIcons, deshalb returnen wir mit
-` "abs:href" ``die absolute URL, sodass  diese direkt das FavIcon anzeigt. 
+` "abs:href" ` die absolute URL, sodass  diese direkt das FavIcon anzeigt. 
 
 
 
