@@ -64,7 +64,22 @@ Die Referenzanker entfernen wir mithilfe der Java-internen split Methode
     }
 ```
 
-Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithilfe des regulären Ausdruckes nach E-Mail-Adressen ab
+Mithilfe der `searchMailAdressesInPageText` Methode suchen wir die Seiten mithilfe des regulären Ausdruckes nach E-Mail-Adressen ab.
+
+```
+    public List<String> searchMailAddressesInPageText(String pageText) {
+        List<String> list = new ArrayList<>();
+        Matcher matcher = VALID_EMAIL_ADDRESS_REGEX.matcher(pageText);
+        while (matcher.find()) {
+            String mail = matcher.group();
+            list.add(mail.replace("(at)", "@").replace("[at]", "@"));
+        }
+        return list;
+    }
+
+```
+Wir ersetzen mit `  list.add(mail.replace("(at)", "@").replace("[at]", "@")); ` alle Vorkommen von (at) oder [at] durch @
+
 
 Der reguläre Ausdruck als Variable:
 ```
@@ -139,39 +154,33 @@ Mit der `getDomainName()` Methode finden wir die Domain der URL raus, indem wir 
     }
 ```
 
+Des Weiteren haben wir eine Prioritäten-Liste, die einige Strings enthält. Die Methode `isPrio` überprüft, ob die gefundene E-Mail-Adresse den Strings aus unserer Prioritäten-Liste entspricht und gibt dementsprechend true zurück.
 
 
-```private static final String[] prioList = {"presse", "service", "info", "kontakt", "feedback", "mail", "hilfe", "impressum", "datenschutz"};```
 
 Prüfen mit der `isPrio` Methode, ob die E-Mail-Adresse Wörter aus unserer `prioList` Liste enhält
-` private static boolean isPrio(String context) {
+``` 
+private static boolean isPrio(String context) {
         for (String keyword : prioList) {
             if (context.toLowerCase().contains(keyword.toLowerCase())) {
                 return true;
             }
         }
         return false;
-    }`
-
-
-
-
-
-
-
-
-
-
-```
-    public List<String> searchMailAddressesInPageText(String pageText) {
-        List<String> list = new ArrayList<>();
-        Matcher matcher = VALID_EMAIL_ADDRESS_REGEX.matcher(pageText);
-        while (matcher.find()) {
-            String mail = matcher.group();
-            list.add(mail.replace("(at)", "@").replace("[at]", "@"));
-        }
-        return list;
     }
+```
 
 ```
+private static final String[] prioList = {"presse", "service", "info", "kontakt", "feedback", "mail", "hilfe", "impressum", "datenschutz"};
+
+```
+
+
+
+
+
+
+
+
+
 
