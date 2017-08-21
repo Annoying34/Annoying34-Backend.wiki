@@ -5,4 +5,4 @@
 * Crawler: Crawler uses a priolist that has to be improved in order to find more valuable mails (adding more words to extend the priolist)
 * Crawler: `MAX_PAGES_TO_SEARCH` could be set to a less value that doesn't deliver the mail adress 
 * Crawler: A higher `MAX_PAGES_TO_SEARCH` value could cause perfomance problems (takes too much time to crawl)
-* Crawler: FavIcon method searches for .png, .ico and .svg files, there could be any other file formats which are not used for getting the FavIcon
+* Crawler: FavIcon method searches for .png, .ico and .svg files, there could be any other file formats which are not considered in our FavIcon method
