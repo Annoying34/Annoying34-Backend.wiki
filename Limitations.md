@@ -2,7 +2,7 @@
 
 * Server must be allowed to execute [Java Cryptography Extension](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html)
 * If the user's mail provider is not present in the [Thunderbird ISP Database](https://support.mozilla.org/en-US/kb/isp-database), there is no convenient way for her to crawl her mails (manual editing of requests necessary).
-* Crawler: Crawler uses a priolist that has to be improved in order to find more valuable mails.
+* Crawler: Crawler uses a priolist that has to be improved in order to find more valuable mails (adding more words to extend the priolist)
 * Crawler: `MAX_PAGES_TO_SEARCH` could be set to a less value that doesn't deliver the mail adress
 * Crawler: A higher `MAX_PAGES_TO_SEARCH` value could cause perfomance problems (takes too much time to crawl)
 * Crawler: FavIcon method searches for .png, .ico and .svg files, there could be any other file formats which are not used for getting the FavIcon
