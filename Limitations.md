@@ -6,3 +6,5 @@
 * Crawler: `MAX_PAGES_TO_SEARCH` could be set to a less value that doesn't deliver the mail adress 
 * Crawler: A higher `MAX_PAGES_TO_SEARCH` value could cause perfomance problems (takes too much time to crawl)
 * Crawler: FavIcon method searches for .png, .ico and .svg files, there could be any other file formats which are not considered in our FavIcon method
+* Crawler: An email like "xyzatabc.de" is not considered in our regular expression (only (at), [at] and @)
+Need to differentiate "at" in a string
