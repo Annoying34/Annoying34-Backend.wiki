@@ -1,7 +1,7 @@
 # Bekannte Einschränkungen #
 
 * Der Server muss die [Java Cryptography Extension](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) ausführen dürfen
-* Wenn der Mail-Provider des Nutzers nicht in der [Thunderbird ISP Database](https://support.mozilla.org/en-US/kb/isp-database) vorkommt, gibt es keine einfache Möglichkeit im Interface die IMAP und SMPT Serveradressen einzugeben (manuelles Editieren der Requests ist notwendig).
+* Wenn der Mail-Provider des Nutzers nicht in der [Thunderbird ISP Datenbank](https://support.mozilla.org/en-US/kb/isp-database) vorkommt, gibt es keine einfache Möglichkeit im Interface die IMAP- und SMPT-Serveradressen einzugeben (manuelles Editieren der Requests ist notwendig)
 * Crawler: Crawler uses a priolist that has to be improved in order to find more valuable mails (adding more words to extend the priolist)
 * Crawler: `MAX_PAGES_TO_SEARCH` could be set to a less value that doesn't deliver the mail adress 
 * Crawler: A higher `MAX_PAGES_TO_SEARCH` value could cause perfomance problems (takes too much time to crawl)
