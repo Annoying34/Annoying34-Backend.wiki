@@ -2,6 +2,7 @@
 
 ## E-Mail-Infrastruktur
 * Wenn der Mail-Provider des Nutzers nicht in der [Thunderbird ISP Datenbank](https://support.mozilla.org/en-US/kb/isp-database) vorkommt, gibt es keine einfache Möglichkeit im Interface die IMAP- und SMPT-Serveradressen einzugeben (manuelles Editieren der Requests ist notwendig)
+* Bestimmte Fehler, etwa falsche E-Mail/Passwort-Kombination, sind zwar im Backend bekannt, werden aber dem Frontend und damit dem Nutzer nicht zur Verfügung gestellt
 
 ## Server
 * Der Server muss die [Java Cryptography Extension](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) ausführen dürfen
