@@ -1,5 +1,5 @@
 # API Endpunkte
-## /companies (get)
+## `GET` /companies
 ### Parameterlos 
 `localhost:8080/companies`
 liefert eine Liste von Company-Objekten zurück. <br>
@@ -24,7 +24,7 @@ die Parameter sind:
 * `password`
 * `imapURL`  (optional)
 
-## /companies (post)
+## `POST` /companies
 Der Companies-Post Request löst die Email und Tokengenierung und den Mailversand aus. Folgende Parameter sind in Header zu übergeben
 * `name`
 * `email`
@@ -32,25 +32,25 @@ Der Companies-Post Request löst die Email und Tokengenierung und den Mailversan
 * `smtpUrl` (optional)
 
 
-## /companies (put)
+## `PUT` /companies
 Es gibt die Möglichkeit, dass der Nutzer über die Schnittstelle selbst Companies anlegen kann. Folgende Parameter sind notwendig:
 * `name`
 * `email`
 
 Desweiteren muss im HTML-Body die Liste von Companys übergeben werden. Es werden nur Emails gesendet, bei Companies, die selectiert wurden. Im Anschluss wird der User gespeichert und ein Token für den späteren Zugriff generiert.
 
-## /mail/header (get)
+## `GET` /mail/header
 Statischer Rückgabewert: E-Mail Header für die Datenschutzauskunftsmail
 
-## /mail/body (get)
+## `GET` /mail/body
 Statischer Rückgabewert: E-Mail Body(Text) für die Datenschutzauskunftsmail
 
-## /mail/addresses (post)
+## `POST` /mail/addresses
 Es ist auch möglich, dass der User eine Liste von Mailaddressen sendet, die dann gecrawlt werden können. So muss der User seine Nutzerdaten nicht an uns übertragen.
 ```javascript
 [ "email1@test.com", "email2@test.com",... ]
 ```
 
-## /user (get)
+## `GET` /user
 Mittels Token kann der User identifiziert werden. Diesen bekommt der User nach dem /companies Post-Request. Als Rückgabewert bekommt der User eine Liste von Firmen, die er angeschrieben hatte.
 `localhost:8080/user?token=<insert token here>`
