@@ -2,7 +2,7 @@
 
 Für die Verwendung empfehlen wir die installation der Docker Engine, mindestens in der Version `17.06`.
 
-###Minimale Voraussetzung (getestet):
+### Minimale Voraussetzung (getestet):
 
 ```
 512MB RAM
