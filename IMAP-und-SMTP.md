@@ -1,5 +1,5 @@
 # IMAP und SMTP
-Dieser Artikel bezieht sich auf den Fall, in dem der Nutzer uns die Daten zu seinem E-Mailpostfach übergeben hat, also E-Mailadresse und -passwort. 
+Dieser Artikel bezieht sich auf den Fall, in dem der Nutzer uns die Daten zu seinem E-Mail-Postfach übergeben hat, also E-Mail-Adresse und -passwort. 
 
 In diesem Fall wird zuerst versucht die Serveradressen für IMAP- und SMTP-Server des Providers des Nutzers zu ermitteln. Dies geschieht über eine Anfrage an die [Thunderbird ISP-Datenbank](https://support.mozilla.org/en-US/kb/isp-database). Dabei muss der Annoying34 ausführende Server Ciphersuites unterstützen, die über die Standardunterstützung in Java hinausgehen, siehe dazu [Probleme mit Java Standardkryptographie](https://github.com/Annoying34/Annoying34-Backend/wiki/Probleme-mit-Java-Standardkryptographie). Im Folgenden wird angenommen, dass die korrekten Serveradressen vorliegen und die eingegebenen Nutzerdaten korrekt sind.
 
