@@ -1,5 +1,6 @@
 # Bekannte Einschränkungen #
 
+## E-Mail-Infrastruktur
 * Wenn der Mail-Provider des Nutzers nicht in der [Thunderbird ISP Datenbank](https://support.mozilla.org/en-US/kb/isp-database) vorkommt, gibt es keine einfache Möglichkeit im Interface die IMAP- und SMPT-Serveradressen einzugeben (manuelles Editieren der Requests ist notwendig)
 
 ## Server
