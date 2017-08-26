@@ -9,9 +9,13 @@
 
 ## Crawler
 
-* Crawler uses a priolist that has to be improved in order to find more valuable mails (adding more words to extend the priolist)
-* `MAX_PAGES_TO_SEARCH` could be set to a less value that doesn't deliver the mail adress 
-* A higher `MAX_PAGES_TO_SEARCH` value could cause perfomance problems (takes too much time to crawl)
-* FavIcon method searches for .png, .ico and .svg files, there could be any other file formats which are not considered in our FavIcon method
-* An email like "xyzatabc.de" is not considered in our regular expression (only (at), [at] and @)
-Need to differentiate "at" in a string
+
+* Der Crawler benutzt eine Prioritäten-Liste, die Wörter wie "impressum", "info", "datenschutz" etc enthält. Eine Erweiterung dieser Wortliste würde die Qualität bezüglich des Findens der E-Mail-Adressen verbessern.
+
+* `MAX_PAGES_TO_SEARCH` könnte niedrig gewählt werden (beispielsweise unter 20) und die Anzahl der zu suchenden Seiten könnte dann nicht mehr ausreichen, bis man auf der richtigen Seite landet.
+
+* Wenn man wiederrum `MAX_PAGES_TO_SEARCH` zu hoch wählt, könnten Perfomance-Probleme auftreten(der Crawler braucht zu lange, bis er die Seiten durchforstet.)
+
+* Die FavIcon Methode sucht nach Dateiendungen mit .png, .ico, und .svg. Es könnten andere Dateiendungen für FavIcons geben, die wir in unserer FavIcon Methode nicht berücksichtigt haben.
+
+* Eine E-Mail-Adresse wie "xyz**at**datenschutz.de" wird  in unserem regulären Ausdruck nicht berücksichtigt. Es wird nur (at), [at] und @ berücksichtigt. Es wäre hilfreich, wenn man "at" zwischen @ und  Teilstring(Beispiel: atu@info.de o.Ä.)  unterscheiden könnte. 
