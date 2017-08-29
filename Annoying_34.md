@@ -53,7 +53,6 @@ Um das Image nun in einen Container auf dem Server zum laufen zu bringen, kann m
 
 # 2. Crawler
 
-**Softwareprojekt A (unbenotet)**
 # Crawler 
 
 Funktionen:
