@@ -9,13 +9,8 @@
 
 ## Crawler
 
-
 * Der Crawler benutzt eine Prioritäten-Liste, die Wörter wie "impressum", "info", "datenschutz" etc enthält. Eine Erweiterung dieser Wortliste würde die Qualität bezüglich des Findens der E-Mail-Adressen verbessern.
-
 * `MAX_PAGES_TO_SEARCH` könnte niedrig gewählt werden (beispielsweise unter 20) und die Anzahl der zu suchenden Seiten könnte dann nicht mehr ausreichen, bis man die richtige Seite findet.
-
 * Wenn man wiederrum `MAX_PAGES_TO_SEARCH` zu hoch wählt, könnten Perfomance-Probleme auftreten(der Crawler braucht zu lange, bis er alle Seiten traversiert hat.)
-
 * Die FavIcon Methode sucht nach Dateiendungen mit .png, .ico, und .svg. Es könnten andere Dateiendungen für FavIcons geben, die wir in unserer FavIcon Methode nicht berücksichtigt haben.
-
 * Eine E-Mail-Adresse wie "xyz**at**datenschutz.de" wird  in unserem regulären Ausdruck nicht berücksichtigt. Es wird nur (at), [at] und @ berücksichtigt. Es wäre hilfreich, wenn man "at" zwischen @ und  Teilstring(Beispiel: atu@info.de o.Ä.)  unterscheiden könnte. 
